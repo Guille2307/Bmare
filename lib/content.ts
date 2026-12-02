@@ -317,8 +317,8 @@ function reviewedServiceText(copy: { es: ReviewedLocaleCopy; en: ReviewedLocaleC
 const reviewCopyByService: Record<string, ReturnType<typeof reviewedServiceText>> = {
   technical: reviewedServiceText({
     es: {
-      title: "Gestión técnica y mantenimiento",
-      modalHeading: "Gestión técnica y mantenimiento",
+      title: "Gestión técnica & mantenimiento",
+      modalHeading: "Gestión técnica & mantenimiento",
       modalSubtitle: "Experiencia técnica. Optimización del mantenimiento. Rendimiento del buque.",
       modalLead: "COMBINAMOS CONOCIMIENTOS DE INGENIERÍA Y EXPERIENCIA OPERATIVA PARA MAXIMIZAR LA DISPONIBILIDAD, FIABILIDAD Y RENDIMIENTO DE LOS BUQUES.",
       modalDescription: "BMARE proporciona gestión técnica proactiva, supervisión de buques y coordinación del mantenimiento para proteger sus activos, mejorar la eficiencia operativa y controlar los costes técnicos.",

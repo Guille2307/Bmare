@@ -94,10 +94,15 @@ function ServicePanel({ locale, service, onClose }: { locale: Locale; service: S
   const modalLead = service.modalLead?.[locale] ?? (locale === "es" ? "MAXIMIZAMOS LA DISPONIBILIDAD Y EL RENDIMIENTO DE SU FLOTA." : "WE MAXIMISE YOUR FLEET'S AVAILABILITY AND PERFORMANCE.");
   const modalDescription = service.modalDescription?.[locale] ?? text.summary;
   const modalFeatures = service.modalFeatures?.[locale];
+  const modalHeading = service.modalHeading?.[locale] ?? (locale === "es" && service.key === "technical" ? "Gestión técnica & mantenimiento" : text.title);
+  const showModalHeading = modalHeading.trim().toLocaleLowerCase() !== text.title.trim().toLocaleLowerCase();
+  const modalKicker = service.key === "technical"
+    ? (locale === "es" ? <>Gestión técnica &<br />mantenimiento</> : <>Technical management &<br />maintenance</>)
+    : text.title;
   return <aside className="service-panel" aria-live="polite">
     <button className="panel-close" type="button" onClick={onClose} aria-label={copy[locale].close}>×</button>
-    <div className="panel-heading"><span className="panel-icon" aria-hidden="true">{service.iconSrc ? <img src={service.iconSrc} alt="" /> : service.icon}</span><span className="panel-kicker">{text.title}</span></div>
-    <h2>{service.modalHeading?.[locale] ?? (locale === "es" && service.key === "technical" ? <>Gestión técnica<br />y mantenimiento</> : text.title)}</h2>
+    <div className="panel-heading"><span className="panel-kicker">{modalKicker}</span></div>
+    {showModalHeading && <h2>{modalHeading}</h2>}
     <p className="panel-service-intro">{modalSubtitle}</p>
     <p className="panel-lead">{modalLead}</p>
     <p>{modalDescription}</p>
@@ -158,7 +163,7 @@ export function HomePage({ locale }: { locale: Locale }) {
               const position = positions[service.key] ?? { x: "50%", y: "50%" };
               return <button key={service.key} className={`petal petal-${service.key}`} type="button" style={{ "--x": position.x, "--y": position.y } as CSSProperties} aria-expanded={active?.key === service.key} onClick={() => setActive(active?.key === service.key ? null : service)}>
                 <span className="petal-icon" aria-hidden="true"><ServiceGlyph service={service} /></span>
-                <span className="petal-label">{service.key === "technical" ? <><span className="petal-label-line">{locale === "es" ? "Gestión técnica y" : "Technical management and"}</span><span className="petal-label-line">{locale === "es" ? "mantenimiento" : "maintenance"}</span></> : service[locale].title}</span>
+                <span className="petal-label">{service.key === "technical" ? <><span className="petal-label-line">{locale === "es" ? "Gestión técnica &" : "Technical management &"}</span><span className="petal-label-line">{locale === "es" ? "mantenimiento" : "maintenance"}</span></> : service[locale].title}</span>
               </button>;
             })}
             <div className="ship-core" aria-hidden="true" />
