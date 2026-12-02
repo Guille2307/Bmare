@@ -325,6 +325,8 @@ const reviewCopyByService: Record<string, ReturnType<typeof reviewedServiceText>
       detailHeading: "Apoyo técnico integral. Operaciones fiables de los buques.",
       detailParagraphs: ["Supervisión técnica, mantenimiento planificado, optimización del sistema PMS, gestión de motores y maquinaria, inspecciones, auditorías, reparaciones, varadas, cumplimiento normativo, compras técnicas, eficiencia energética y documentación."],
       features: ["Supervisión técnica", "Mantenimiento planificado", "Gestión de motores y maquinaria", "Inspecciones y auditorías", "Reparaciones y varadas", "Compras técnicas y control de costes"],
+      detailSections: technicalDetailSections.es,
+      detailClosing: technicalDetailClosing.es,
     },
     en: {
       title: "Technical Management & Maintenance",
