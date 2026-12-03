@@ -105,7 +105,7 @@ const baseServices: Service[] = [
     esSlug: "calidad-y-cumplimiento",
     enSlug: "quality-and-compliance",
     icon: "▤",
-    iconSrc: "/assets/drive/iconos-bmare-05-crop.png",
+    iconSrc: "/assets/drive/quality-compliance.svg",
     image: "/assets/service-02.webp",
     modalImage: "/assets/service-details/quality-compliance-modal.jpg",
     detailImage: "/assets/service-details/quality-compliance.jpg",
@@ -639,10 +639,10 @@ export const services: Service[] = baseServices.map((service) => ({
 
 export const navigation = {
   es: [
-    ["INICIO", "/"], ["QUIÉNES SOMOS", "/quienes-somos"], ["SERVICIOS", "/servicios"], ["SOSTENIBILIDAD", "/sostenibilidad"], ["EQUIPO", "/equipo"], ["NOTICIAS", "/noticias"], ["CONTACTO", "/localizaciones"],
+    ["INICIO", "/"], ["HABLA CON NUESTRO EQUIPO", "/localizaciones"],
   ],
   en: [
-    ["HOME", "/en"], ["ABOUT US", "/en/about-us"], ["SERVICES", "/en/services"], ["SUSTAINABILITY", "/en/sustainability"], ["TEAM", "/en/team"], ["NEWS", "/en/news"], ["LOCATIONS", "/en/locations"],
+    ["HOME", "/en"], ["TALK WITH OUR TEAM", "/en/locations"],
   ],
 } as const;
 
