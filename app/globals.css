@@ -222,11 +222,14 @@ img { max-width: 100%; display: block; }
 .service-detail-grid > .service-card .card-body h3 { font-size: calc(1.25rem + 2px); font-weight: 900; }
 .service-detail-grid > .service-card .feature-list { grid-template-columns: 1fr; }
 @media (min-width: 1181px) {
+  .hero-copy { position: relative; z-index: 8; }
+  .hero-copy .eyebrow { white-space: nowrap; font-size: clamp(0.58rem, 0.72vw, 0.74rem); letter-spacing: 0.18em; }
   /* On desktop, keep the detail card compact: copy on the left and the full
      supporting image on the right. Touch layouts keep the stacked card below. */
   .service-detail-grid > .service-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    height: clamp(360px, 29vw, 430px);
     align-items: stretch;
   }
   .service-detail-grid > .service-card .card-body {
@@ -245,8 +248,9 @@ img { max-width: 100%; display: block; }
     grid-row: 1;
     width: 100%;
     height: 100%;
-    min-height: 320px;
-    object-fit: contain;
+    min-height: 0;
+    align-self: stretch;
+    object-fit: cover;
     object-position: center;
     background: rgba(0, 29, 45, 0.35);
   }

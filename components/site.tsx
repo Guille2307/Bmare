@@ -104,7 +104,7 @@ export function Header({ locale, currentHref, alternateHref, autoHide = false }:
       </button>
       <nav id="site-navigation" className={`site-nav${open ? " is-open" : ""}`} aria-label={locale === "es" ? "Navegación principal" : "Main navigation"}>
         {navigation[locale].map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
-        <a className="nav-download" href={locale === "es" ? "/assets/bmare-corporate-profile-es.pdf" : "/assets/bmare-corporate-profile-en.pdf"} download={locale === "es" ? "bmare-dossier-corporativo.pdf" : "bmare-company-profile.pdf"} onClick={() => setOpen(false)}>{locale === "es" ? "DESCARGAR DOSSIER CORPORATIVO" : "DOWNLOAD COMPANY PROFILE"}</a>
+
       </nav>
       <div className="language-switch" aria-label={locale === "es" ? "Selector de idioma" : "Language selector"}>
         <Link className={locale === "es" ? "active" : ""} href={locale === "es" ? currentHref : alternateHref}>ES</Link><span>|</span><Link className={locale === "en" ? "active" : ""} href={locale === "en" ? currentHref : alternateHref}>EN</Link>
