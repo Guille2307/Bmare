@@ -47,6 +47,13 @@ function capitalizeDetailTitle(title: string) {
   }).join("");
 }
 
+/** Render the brand name with consistent strong emphasis in visible copy. */
+function BrandText({ children }: { children: React.ReactNode }) {
+  if (typeof children !== "string") return <>{children}</>;
+  const parts = children.split(/(bmare)/gi);
+  return <>{parts.map((part, index) => part.toLocaleLowerCase() === "bmare" ? <strong className="brand-word" key={`${part}-${index}`}>{part}</strong> : part)}</>;
+}
+
 const homeServiceDescriptions: Record<Locale, Record<string, string>> = {
   es: {
     technical: "Optimización del mantenimiento y monitorización del buque.",
@@ -103,7 +110,7 @@ export function Header({ locale, currentHref, alternateHref, autoHide = false }:
         {open ? (locale === "es" ? "Cerrar" : "Close") : (locale === "es" ? "Menú" : "Menu")}
       </button>
       <nav id="site-navigation" className={`site-nav${open ? " is-open" : ""}`} aria-label={locale === "es" ? "Navegación principal" : "Main navigation"}>
-        {navigation[locale].map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+        {navigation[locale].map(([label, href]) => <Link key={href} href={href} onClick={() => setOpen(false)}><BrandText>{label}</BrandText></Link>)}
 
       </nav>
       <div className="language-switch" aria-label={locale === "es" ? "Selector de idioma" : "Language selector"}>
@@ -114,7 +121,7 @@ export function Header({ locale, currentHref, alternateHref, autoHide = false }:
 }
 
 export function Footer({ locale }: { locale: Locale }) {
-  return <footer className="footer"><div className="footer-inner"><span>{locale === "es" ? "BMARE · GESTIÓN NAVAL © 2026" : "BMARE · SHIP MANAGEMENT © 2026"}</span><span><Link href={locale === "es" ? "/localizaciones" : "/en/locations"}>{locale === "es" ? "Contacto" : "Locations"}</Link> · <Link href={locale === "es" ? "/politica-de-privacidad" : "/en/privacy-policy"}>{locale === "es" ? "Privacidad" : "Privacy"}</Link> · <Link href={locale === "es" ? "/aviso-legal" : "/en/legal-advice"}>{locale === "es" ? "Aviso legal" : "Legal notice"}</Link></span></div></footer>;
+  return <footer className="footer"><div className="footer-inner"><span><BrandText>{locale === "es" ? "BMARE · GESTIÓN NAVAL © 2026" : "BMARE · SHIP MANAGEMENT © 2026"}</BrandText></span><span><Link href={locale === "es" ? "/localizaciones" : "/en/locations"}>{locale === "es" ? "Contacto" : "Locations"}</Link> · <Link href={locale === "es" ? "/politica-de-privacidad" : "/en/privacy-policy"}>{locale === "es" ? "Privacidad" : "Privacy"}</Link> · <Link href={locale === "es" ? "/aviso-legal" : "/en/legal-advice"}>{locale === "es" ? "Aviso legal" : "Legal notice"}</Link></span></div></footer>;
 }
 
 function PageShell({ locale, currentHref, alternateHref, autoHideHeader = false, children }: { locale: Locale; currentHref?: string; alternateHref: string; autoHideHeader?: boolean; children: React.ReactNode }) {
@@ -135,11 +142,11 @@ function ServicePanel({ locale, service, onClose }: { locale: Locale; service: S
   return <aside className="service-panel" aria-live="polite">
     <button className="panel-close" type="button" onClick={onClose} aria-label={copy[locale].close}>×</button>
     <div className="panel-heading"><span className="panel-kicker">{modalKicker}</span></div>
-    {showModalHeading && <h2>{modalHeading}</h2>}
-    <p className="panel-service-intro">{modalSubtitle}</p>
-    <p className="panel-lead">{modalLead}</p>
-    <p>{modalDescription}</p>
-    {modalFeatures && <><h3 className="panel-section-title">{service.modalAreasTitle?.[locale] ?? (locale === "es" ? "Áreas de especialización" : "Areas of expertise")}</h3><ul className="panel-feature-list">{modalFeatures.map((feature) => <li key={feature}>{feature}</li>)}</ul></>}
+    {showModalHeading && <h2><BrandText>{modalHeading}</BrandText></h2>}
+    <p className={`panel-service-intro${modalSubtitle.includes("|") ? " panel-service-intro-highlight" : ""}`}><BrandText>{modalSubtitle}</BrandText></p>
+    <p className="panel-lead"><BrandText>{modalLead}</BrandText></p>
+    <p><BrandText>{modalDescription}</BrandText></p>
+    {modalFeatures && <><h3 className="panel-section-title"><BrandText>{service.modalAreasTitle?.[locale] ?? (locale === "es" ? "Áreas de especialización" : "Areas of expertise")}</BrandText></h3><ul className="panel-feature-list">{modalFeatures.map((feature) => <li key={feature}><BrandText>{feature}</BrandText></li>)}</ul></>}
     <img src={service.modalImage ?? service.image} alt="" />
     <div className="panel-actions"><Link className="lime-button" href={locale === "es" ? "/localizaciones" : "/en/locations"}>{locale === "es" ? "HABLA CON NUESTRO EQUIPO" : "TALK TO OUR TEAM"} <span aria-hidden="true">→</span></Link><Link className="secondary-button" href={hrefFor(locale, service)}>{locale === "es" ? "MÁS INFORMACIÓN" : "MORE INFORMATION"}</Link></div>
   </aside>;
@@ -188,7 +195,7 @@ export function HomePage({ locale }: { locale: Locale }) {
     <section className={`hero-stage${active ? " has-active" : ""}`}>
       <div className="home-grid">
         <div className="hero-copy">
-          <span className="eyebrow">{text.eyebrow}</span><h1>{text.title}</h1><p>{text.intro}</p>
+          <span className="eyebrow"><BrandText>{text.eyebrow}</BrandText></span><h1><BrandText>{text.title}</BrandText></h1><p><BrandText>{text.intro}</BrandText></p>
         </div>
         <div className="orbit-wrap" id="services">
           <div className="orbit" aria-label={text.serviceLabel}>
@@ -202,32 +209,32 @@ export function HomePage({ locale }: { locale: Locale }) {
             <div className="ship-core" aria-hidden="true" />
           </div>
         </div>
-        {!active && <div className="quote">{text.quote.map((line) => <span key={line}>{line}<br /></span>)}</div>}
+        {!active && <div className="quote">{text.quote.map((line) => <span key={line}><BrandText>{line}</BrandText><br /></span>)}</div>}
         {active && <button className="service-modal-backdrop" type="button" aria-label={copy[locale].close} onClick={() => setActive(null)} />}
         {active && <ServicePanel locale={locale} service={active} onClose={() => setActive(null)} />}
       </div>
       <div className="executive-pair">
         <article className="executive executive-paula">
           <img src="/assets/paula-hero-v2.png" alt="Paula Amor Freire" />
-          <div className="executive-copy"><strong><a className="executive-link" href="https://www.linkedin.com/in/paula-amor-freire-10279467/" target="_blank" rel="noopener noreferrer" aria-label="Paula Amor Freire en LinkedIn">Paula Amor Freire</a></strong><span>{executiveText.paulaRole}</span><blockquote>“{executiveText.paulaQuote}”</blockquote></div>
+          <div className="executive-copy"><strong><a className="executive-link" href="https://www.linkedin.com/in/paula-amor-freire-10279467/" target="_blank" rel="noopener noreferrer" aria-label="Paula Amor Freire en LinkedIn"><BrandText>Paula Amor Freire</BrandText></a></strong><span><BrandText>{executiveText.paulaRole}</BrandText></span><blockquote>“<BrandText>{executiveText.paulaQuote}</BrandText>”</blockquote></div>
         </article>
         <article className="executive executive-dirk">
           <img src="/assets/dirk-hero-v2.png" alt="Dirk Arends" />
-          <div className="executive-copy"><strong><a className="executive-link" href="https://www.linkedin.com/in/dirk-arends/" target="_blank" rel="noopener noreferrer" aria-label="Dirk Arends en LinkedIn">Dirk Arends</a></strong><span>{executiveText.dirkRole}</span><blockquote>“{executiveText.dirkQuote}”</blockquote></div>
+          <div className="executive-copy"><strong><a className="executive-link" href="https://www.linkedin.com/in/dirk-arends/" target="_blank" rel="noopener noreferrer" aria-label="Dirk Arends en LinkedIn"><BrandText>Dirk Arends</BrandText></a></strong><span><BrandText>{executiveText.dirkRole}</BrandText></span><blockquote>“<BrandText>{executiveText.dirkQuote}</BrandText>”</blockquote></div>
         </article>
       </div>
     </section>
-    <section className="trust-bar">{text.stats.map((stat) => <span className="trust-item" key={stat}>{stat}</span>)}<div className="trust-actions"><Link className="lime-button trust-cta" href={locale === "es" ? "/servicios" : "/en/services"}>{text.discover}</Link></div></section>
+    <section className="trust-bar">{text.stats.map((stat) => <span className="trust-item" key={stat}><BrandText>{stat}</BrandText></span>)}<div className="trust-actions"><Link className="lime-button trust-cta" href={locale === "es" ? "/servicios" : "/en/services"}><BrandText>{text.discover}</BrandText></Link></div></section>
   </PageShell>;
 }
 
 function PageHero({ locale, title, intro }: { locale: Locale; title: string; intro: string }) {
-  return <section className="page-hero"><span className="eyebrow">{locale === "es" ? "BMARE · GESTIÓN NAVAL" : "BMARE · SHIP MANAGEMENT"}</span><h1>{title}</h1><p>{intro}</p></section>;
+  return <section className="page-hero"><span className="eyebrow"><BrandText>{locale === "es" ? "BMARE · GESTIÓN NAVAL" : "BMARE · SHIP MANAGEMENT"}</BrandText></span><h1><BrandText>{title}</BrandText></h1><p><BrandText>{intro}</BrandText></p></section>;
 }
 
 export function ServicesPage({ locale }: { locale: Locale }) {
   const text = locale === "es" ? { title: "Servicios marítimos integrales", intro: "Coordinamos cada dimensión de la gestión de buques para que tu flota avance con seguridad, eficiencia y visión de futuro." } : { title: "Integrated maritime services", intro: "We coordinate every dimension of vessel management so your fleet moves with safety, efficiency and a clear view of the future." };
-  return <PageShell locale={locale} currentHref={locale === "es" ? "/servicios" : "/en/services"} alternateHref={locale === "es" ? "/en/services" : "/servicios"}><PageHero locale={locale} {...text} /><section className="content-section"><h2>{locale === "es" ? "Un socio para cada travesía" : "A partner for every voyage"}</h2><p>{locale === "es" ? "Explora nuestras áreas de trabajo y descubre cómo conectamos criterio técnico, coordinación operativa y control económico." : "Explore our areas of work and discover how we connect technical judgement, operational coordination and financial control."}</p><div className="cards-grid">{services.map((service) => <article className="service-card" key={service.key}><img src={service.modalImage ?? service.image} alt="" /><div className="card-body"><h3>{service[locale].title}</h3><p>{service[locale].summary}</p><Link href={hrefFor(locale, service)}>{locale === "es" ? "VER SERVICIO" : "VIEW SERVICE"} →</Link></div></article>)}</div><div className="locations-home-action"><Link className="lime-button service-home-button" href={locale === "es" ? "/" : "/en"}>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</Link></div></section></PageShell>;
+  return <PageShell locale={locale} currentHref={locale === "es" ? "/servicios" : "/en/services"} alternateHref={locale === "es" ? "/en/services" : "/servicios"}><PageHero locale={locale} {...text} /><section className="content-section"><h2><BrandText>{locale === "es" ? "Un socio para cada travesía" : "A partner for every voyage"}</BrandText></h2><p><BrandText>{locale === "es" ? "Explora nuestras áreas de trabajo y descubre cómo conectamos criterio técnico, coordinación operativa y control económico." : "Explore our areas of work and discover how we connect technical judgement, operational coordination and financial control."}</BrandText></p><div className="cards-grid">{services.map((service) => <article className="service-card" key={service.key}><img src={service.modalImage ?? service.image} alt="" /><div className="card-body"><h3><BrandText>{service[locale].title}</BrandText></h3><p><BrandText>{service[locale].summary}</BrandText></p><Link href={hrefFor(locale, service)}><BrandText>{locale === "es" ? "VER SERVICIO" : "VIEW SERVICE"} →</BrandText></Link></div></article>)}</div><div className="locations-home-action"><Link className="lime-button service-home-button" href={locale === "es" ? "/" : "/en"}><BrandText>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</BrandText></Link></div></section></PageShell>;
 }
 
 export function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
@@ -239,35 +246,35 @@ export function ServiceDetailPage({ locale, service }: { locale: Locale; service
   const detailClosing = service.detailClosing?.[locale];
   const detailLead = service.detailLead?.[locale];
   const detailGridClass = "cards-grid service-detail-grid";
-  return <PageShell locale={locale} currentHref={hrefFor(locale, service)} alternateHref={locale === "es" ? `/en/services/${service.enSlug}` : `/servicios/${service.esSlug}`}><section className="content-section"><h1 className="service-detail-title">{capitalizeDetailTitle(text.title)}</h1><div className={detailGridClass}><article className="service-card"><img src={service.detailImage ?? service.image} alt="" /><div className="card-body"><div className="service-card-info"><h3>{capitalizeDetailTitle(sectionTitle)}</h3><ul className="feature-list">{text.features.map((feature) => <li key={feature}>{feature}</li>)}</ul></div><Link href={locale === "es" ? "/localizaciones" : "/en/locations"}>{locale === "es" ? "HABLEMOS DE TU FLOTA" : "TALK TO OUR TEAM"} →</Link></div></article><article className="service-detail-copy"><h2>{capitalizeDetailTitle(detailHeading)}</h2><div className="service-detail-divider" aria-hidden="true" />{detailLead && <p className="service-detail-lead">{detailLead}</p>}{detailParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{detailSections?.map((section) => <section className="service-detail-section" key={section.title}><h3>{capitalizeDetailTitle(section.title)}</h3>{section.body?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{section.items && section.items.length > 0 && <ul>{section.items.map((item) => <li key={item}>{item}</li>)}</ul>}</section>)}{detailClosing && <section className="service-detail-closing"><h3>{capitalizeDetailTitle(detailClosing.heading)}</h3>{detailClosing.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}{detailClosing.cta && <Link className="lime-button" href={locale === "es" ? "/localizaciones" : "/en/locations"}>{detailClosing.cta} <span aria-hidden="true">→</span></Link>}</section>}{text.detailTagline && <p className="service-detail-tagline">{text.detailTagline}</p>}<Link className="lime-button service-home-button" href={locale === "es" ? "/" : "/en"}>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</Link></article></div></section></PageShell>;
+  return <PageShell locale={locale} currentHref={hrefFor(locale, service)} alternateHref={locale === "es" ? `/en/services/${service.enSlug}` : `/servicios/${service.esSlug}`}><section className="content-section"><h1 className="service-detail-title"><BrandText>{capitalizeDetailTitle(text.title)}</BrandText></h1><div className={detailGridClass}><article className="service-card"><img src={service.detailImage ?? service.image} alt="" /><div className="card-body"><div className="service-card-info"><h3><BrandText>{capitalizeDetailTitle(sectionTitle)}</BrandText></h3><ul className="feature-list">{text.features.map((feature) => <li key={feature}><BrandText>{feature}</BrandText></li>)}</ul></div><Link href={locale === "es" ? "/localizaciones" : "/en/locations"}><BrandText>{locale === "es" ? "HABLEMOS DE TU FLOTA" : "TALK TO OUR TEAM"} →</BrandText></Link></div></article><article className="service-detail-copy"><h2><BrandText>{capitalizeDetailTitle(detailHeading)}</BrandText></h2><div className="service-detail-divider" aria-hidden="true" />{detailLead && <p className="service-detail-lead"><BrandText>{detailLead}</BrandText></p>}{detailParagraphs.map((paragraph) => <p key={paragraph}><BrandText>{paragraph}</BrandText></p>)}{detailSections?.map((section) => <section className="service-detail-section" key={section.title}><h3><BrandText>{capitalizeDetailTitle(section.title)}</BrandText></h3>{section.body?.map((paragraph) => <p key={paragraph}><BrandText>{paragraph}</BrandText></p>)}{section.items && section.items.length > 0 && <ul>{section.items.map((item) => <li key={item}><BrandText>{item}</BrandText></li>)}</ul>}</section>)}{detailClosing && <section className="service-detail-closing"><h3><BrandText>{capitalizeDetailTitle(detailClosing.heading)}</BrandText></h3>{detailClosing.paragraphs?.map((paragraph) => <p key={paragraph}><BrandText>{paragraph}</BrandText></p>)}{detailClosing.cta && <Link className="lime-button" href={locale === "es" ? "/localizaciones" : "/en/locations"}><BrandText>{detailClosing.cta} <span aria-hidden="true">→</span></BrandText></Link>}</section>}{text.detailTagline && <p className="service-detail-tagline"><BrandText>{text.detailTagline}</BrandText></p>}<Link className="lime-button service-home-button" href={locale === "es" ? "/" : "/en"}><BrandText>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</BrandText></Link></article></div></section></PageShell>;
 }
 
 export function LocationsPage({ locale }: { locale: Locale }) {
   const text = locale === "es" ? { title: "Estamos donde nos necesitas", intro: "Con oficinas en España y Países Bajos, combinamos conocimiento local con una mirada internacional para acompañar tus operaciones." } : { title: "Wherever you are, we are close", intro: "With offices in Spain and the Netherlands, we combine local expertise with an international mindset to support your operations." };
-  return <PageShell locale={locale} currentHref={locale === "es" ? "/localizaciones" : "/en/locations"} alternateHref={locale === "es" ? "/en/locations" : "/localizaciones"}><section className="content-section locations-section"><h1 className="locations-title">{text.title}</h1><div className="locations-grid">{locations.map((location) => <article className="location-card" key={location.nameEs}><h3>{locale === "es" ? location.nameEs : location.nameEn}</h3><address>{location.address.map((line) => <span key={line}>{line}<br /></span>)}</address><a href={`tel:${location.phone.replaceAll(" ", "")}`}>{location.phone}</a><a href={`mailto:${location.email}`}>{location.email}</a><a href={location.map} target="_blank" rel="noreferrer">{locale === "es" ? "Abrir ubicación" : "Open location"} →</a></article>)}</div><div className="location-map"><span>{locale === "es" ? "Tres oficinas. Una misma forma de acompañar cada travesía." : "Three offices. One shared commitment to every voyage."}</span></div><div className="locations-home-action"><Link className="lime-button" href={locale === "es" ? "/" : "/en"}>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</Link></div></section></PageShell>;
+  return <PageShell locale={locale} currentHref={locale === "es" ? "/localizaciones" : "/en/locations"} alternateHref={locale === "es" ? "/en/locations" : "/localizaciones"}><section className="content-section locations-section"><h1 className="locations-title"><BrandText>{text.title}</BrandText></h1><div className="locations-grid">{locations.map((location) => <article className="location-card" key={location.nameEs}><h3><BrandText>{locale === "es" ? location.nameEs : location.nameEn}</BrandText></h3><address>{location.address.map((line) => <span key={line}><BrandText>{line}</BrandText><br /></span>)}</address><a href={`tel:${location.phone.replaceAll(" ", "")}`}>{location.phone}</a><a href={`mailto:${location.email}`}>{location.email}</a><a href={location.map} target="_blank" rel="noreferrer"><BrandText>{locale === "es" ? "Abrir ubicación" : "Open location"} →</BrandText></a></article>)}</div><div className="location-map"><span><BrandText>{locale === "es" ? "Tres oficinas. Una misma forma de acompañar cada travesía." : "Three offices. One shared commitment to every voyage."}</BrandText></span></div><div className="locations-home-action"><Link className="lime-button" href={locale === "es" ? "/" : "/en"}><BrandText>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</BrandText></Link></div></section></PageShell>;
 }
 
 export function SimpleContentPage({ locale, title, intro, currentHref, alternateHref, heading, paragraphs }: { locale: Locale; title: string; intro: string; currentHref: string; alternateHref: string; heading: string; paragraphs?: string[] }) {
   const defaultParagraphs = locale === "es"
     ? ["Construimos relaciones de largo plazo con armadores, tripulaciones y socios técnicos. Nuestro trabajo combina experiencia marítima, comunicación directa y una cultura de mejora continua.", "Esta primera versión organiza el contenido para que cada servicio, persona y ubicación tenga una ruta clara y una experiencia coherente en cualquier dispositivo."]
     : ["We build long-term relationships with shipowners, crews and technical partners. Our work combines maritime experience, direct communication and a culture of continuous improvement.", "This first version structures the content so every service, person and location has a clear route and a consistent experience on every device."];
-  return <PageShell locale={locale} currentHref={currentHref} alternateHref={alternateHref}><PageHero locale={locale} title={title} intro={intro} /><section className="content-section"><h2>{heading}</h2>{(paragraphs ?? defaultParagraphs).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</section></PageShell>;
+  return <PageShell locale={locale} currentHref={currentHref} alternateHref={alternateHref}><PageHero locale={locale} title={title} intro={intro} /><section className="content-section"><h2><BrandText>{heading}</BrandText></h2>{(paragraphs ?? defaultParagraphs).map((paragraph) => <p key={paragraph}><BrandText>{paragraph}</BrandText></p>)}</section></PageShell>;
 }
 
 export function LegalDocumentPage({ locale, document, currentHref, alternateHref }: { locale: Locale; document: LegalDocument; currentHref: string; alternateHref: string }) {
   return <PageShell locale={locale} currentHref={currentHref} alternateHref={alternateHref}>
     <PageHero locale={locale} title={document.title} intro={document.intro} />
     <section className="content-section legal-document">
-      <p className="legal-updated">{document.updated}</p>
+      <p className="legal-updated"><BrandText>{document.updated}</BrandText></p>
       {document.sections.map((section) => <section className="legal-section" key={section.title}>
-        <h2>{section.title}</h2>
-        {section.paragraphs?.map((paragraph, index) => <p key={`${section.title}-paragraph-${index}`}>{paragraph}</p>)}
-        {section.bullets && <ul>{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
-        {section.numbered && <ol>{section.numbered.map((item) => <li key={item}>{item}</li>)}</ol>}
-        {section.items && <div className="legal-subsections">{section.items.map((item) => <div className="legal-subsection" key={item.title}><h3>{item.title}</h3><p>{item.body}</p></div>)}</div>}
+        <h2><BrandText>{section.title}</BrandText></h2>
+        {section.paragraphs?.map((paragraph, index) => <p key={`${section.title}-paragraph-${index}`}><BrandText>{paragraph}</BrandText></p>)}
+        {section.bullets && <ul>{section.bullets.map((item) => <li key={item}><BrandText>{item}</BrandText></li>)}</ul>}
+        {section.numbered && <ol>{section.numbered.map((item) => <li key={item}><BrandText>{item}</BrandText></li>)}</ol>}
+        {section.items && <div className="legal-subsections">{section.items.map((item) => <div className="legal-subsection" key={item.title}><h3><BrandText>{item.title}</BrandText></h3><p><BrandText>{item.body}</BrandText></p></div>)}</div>}
       </section>)}
-      <div className="legal-closing">{document.closing.map((line) => <p key={line}>{line}</p>)}</div>
-      <Link className="lime-button legal-home-button" href={locale === "es" ? "/" : "/en"}>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</Link>
+      <div className="legal-closing">{document.closing.map((line) => <p key={line}><BrandText>{line}</BrandText></p>)}</div>
+      <Link className="lime-button legal-home-button" href={locale === "es" ? "/" : "/en"}><BrandText>{locale === "es" ? "VOLVER A INICIO" : "BACK TO HOME"}</BrandText></Link>
     </section>
   </PageShell>;
 }

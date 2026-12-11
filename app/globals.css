@@ -58,6 +58,7 @@ img { max-width: 100%; display: block; }
   will-change: transform;
 }
 .brand { flex: 0 0 auto; display: inline-flex; align-items: center; }
+.brand-word { font-weight: 900; }
 .brand img { width: 140px; height: auto; object-fit: contain; }
 .site-nav { display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 1.6vw, 1.7rem); flex: 1; }
 .site-nav a, .language-switch a { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.02em; text-decoration: none; white-space: nowrap; }
@@ -112,9 +113,10 @@ img { max-width: 100%; display: block; }
 .panel-kicker { color: #65a937; font-size: calc(0.68rem + 2px); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
 .service-panel h2 { max-width: 16ch; margin: 0.8rem 0 0.65rem; font-size: clamp(1.7rem, 2.6vw, 2.6rem); line-height: 1.02; letter-spacing: -0.04em; }
 .service-panel .panel-service-intro { margin: 0 0 0.65rem; color: var(--ink); font-size: 0.9rem; font-weight: 700; line-height: 1.3; }
-.service-panel .panel-lead { margin: 0 0 0.55rem; color: #62737b; font-size: 0.62rem; font-weight: 900; letter-spacing: 0.12em; line-height: 1.25; }
-.panel-section-title { margin: 0.75rem 0 0.35rem; color: var(--ink); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
-.panel-feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.28rem 0.75rem; margin: 0; padding: 0; list-style: none; color: #315362; font-size: 0.72rem; line-height: 1.25; }
+.service-panel .panel-service-intro-highlight { color: #65a937; font-weight: 600; }
+.service-panel .panel-lead { margin: 0 0 0.55rem; color: var(--ink); font-size: 0.62rem; font-weight: 900; letter-spacing: 0.12em; line-height: 1.25; }
+.panel-section-title { margin: 0.75rem 0 0.35rem; color: var(--ink); font-size: 0.72rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; }
+.panel-feature-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.28rem 0.75rem; margin: 0; padding: 0; list-style: none; color: #315362; font-size: 0.72rem; font-weight: 700; line-height: 1.25; }
 .panel-feature-list li { position: relative; padding-left: 1.15rem; }
 .panel-feature-list li::before { content: ""; position: absolute; left: 0; top: 0.13rem; width: 0.82rem; height: 0.82rem; background: url("/assets/drive/recurso-1.svg") center / 100% 100% no-repeat; }
 .service-panel p { color: #315362; font-size: 0.83rem; line-height: 1.38; }
@@ -220,10 +222,23 @@ img { max-width: 100%; display: block; }
 .card-body p { margin: 0 0 1.25rem; color: var(--muted); font-size: 0.92rem; }
 .card-body a { margin-top: auto; color: var(--lime); font-size: 0.8rem; font-weight: 900; text-decoration: none; }
 .service-detail-grid > .service-card .card-body h3 { font-size: calc(1.25rem + 2px); font-weight: 900; }
-.service-detail-grid > .service-card .feature-list { grid-template-columns: 1fr; }
+.service-detail-grid > .service-card .feature-list { grid-template-columns: 1fr; font-weight: 700; }
 @media (min-width: 1181px) {
   .hero-copy { position: relative; z-index: 8; }
   .hero-copy .eyebrow { white-space: nowrap; font-size: clamp(0.58rem, 0.72vw, 0.74rem); letter-spacing: 0.18em; }
+  /* Keep the longer home headline inside the copy column, clear of the
+     service orbit and the portrait artwork. */
+  .hero-copy h1 {
+    max-width: 13.5ch;
+    font-size: clamp(2.15rem, 3vw, 3.35rem);
+  }
+  /* Keep the intro compact on desktop so the final “offshore” line sits
+     comfortably above the executive portrait. */
+  .hero-copy p {
+    max-width: 25rem;
+    font-size: clamp(0.9rem, 1vw, 1.02rem);
+    line-height: 1.3;
+  }
   /* On desktop, keep the detail card compact: copy on the left and the full
      supporting image on the right. Touch layouts keep the stacked card below. */
   .service-detail-grid > .service-card {
@@ -407,6 +422,10 @@ img { max-width: 100%; display: block; }
   .service-panel { top: 50%; bottom: auto; max-height: calc(100svh - 4rem); animation: service-panel-tablet-enter 650ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 }
 @media (min-width: 901px) and (max-width: 1180px) {
+  .hero-copy { max-width: 18rem; }
+  .hero-copy h1 { max-width: 12.5ch; font-size: clamp(2rem, 3vw, 2.8rem); }
+  .hero-copy p { max-width: 18rem; font-size: 0.95rem; line-height: 1.32; }
+  .orbit { width: min(100%, 620px); }
   .hero-stage {
     margin-top: -70px;
     padding-top: 70px;
@@ -431,12 +450,12 @@ img { max-width: 100%; display: block; }
   /* The phone has very little vertical room, so keep the intro compact and
      give the complete flower-and-ring composition its own centred canvas. */
   .home-grid { padding-top: 1rem; padding-bottom: 1rem; }
-  .hero-copy { padding-top: 0; }
-  .hero-copy h1 { margin-top: 0.8rem; margin-bottom: 0.75rem; font-size: clamp(2rem, 10.5vw, 2.65rem); }
-  .hero-copy p { font-size: 0.88rem; line-height: 1.32; }
+  .hero-copy { width: min(100%, 23rem); max-width: none; margin-inline: auto; padding-top: 0; }
+  .hero-copy h1 { max-width: 100%; margin-top: 0.8rem; margin-bottom: 0.65rem; font-size: clamp(1.85rem, 9.2vw, 2.35rem); }
+  .hero-copy p { max-width: 22rem; font-size: 0.88rem; line-height: 1.32; }
   .hero-copy strong { margin: 0.65rem 0 0.85rem; font-size: 0.86rem; }
   .hero-copy .lime-button { padding: 0.68rem 0.78rem; }
-  .orbit-wrap { aspect-ratio: 0.78; margin-top: -0.25rem; }
+  .orbit-wrap { aspect-ratio: 0.78; margin-top: 0.35rem; }
   .orbit { width: 100%; }
   .ship-core { width: 55px; height: 220px; }
   .petal { width: 80px; padding: 0.25rem; }
