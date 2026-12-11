@@ -275,6 +275,8 @@ type ReviewedLocaleCopy = {
   modalSubtitle: string;
   modalLead: string;
   modalDescription: string;
+  modalAreasTitle?: string;
+  modalFeatures?: string[];
   detailHeading: string;
   detailParagraphs: string[];
   features: string[];
@@ -289,8 +291,14 @@ function reviewedServiceText(copy: { es: ReviewedLocaleCopy; en: ReviewedLocaleC
     modalSubtitle: { es: copy.es.modalSubtitle, en: copy.en.modalSubtitle },
     modalLead: { es: copy.es.modalLead, en: copy.en.modalLead },
     modalDescription: { es: copy.es.modalDescription, en: copy.en.modalDescription },
-    modalAreasTitle: undefined,
-    modalFeatures: undefined,
+    modalAreasTitle: {
+      es: copy.es.modalAreasTitle ?? "Nuestros servicios",
+      en: copy.en.modalAreasTitle ?? "Our services",
+    },
+    modalFeatures: {
+      es: copy.es.modalFeatures ?? copy.es.features,
+      en: copy.en.modalFeatures ?? copy.en.features,
+    },
     detailSections: { es: copy.es.detailSections ?? [], en: copy.en.detailSections ?? [] },
     detailClosing: copy.es.detailClosing && copy.en.detailClosing
       ? { es: copy.es.detailClosing, en: copy.en.detailClosing }
@@ -319,24 +327,26 @@ const reviewCopyByService: Record<string, ReturnType<typeof reviewedServiceText>
     es: {
       title: "Gestión técnica & mantenimiento",
       modalHeading: "Gestión técnica & mantenimiento",
-      modalSubtitle: "Experiencia técnica. Optimización del mantenimiento. Rendimiento del buque.",
+      modalSubtitle: "Experiencia técnica | Optimización del mantenimiento | Rendimiento del buque",
       modalLead: "COMBINAMOS CONOCIMIENTOS DE INGENIERÍA Y EXPERIENCIA OPERATIVA PARA MAXIMIZAR LA DISPONIBILIDAD, FIABILIDAD Y RENDIMIENTO DE LOS BUQUES.",
       modalDescription: "BMARE proporciona gestión técnica proactiva, supervisión de buques y coordinación del mantenimiento para proteger sus activos, mejorar la eficiencia operativa y controlar los costes técnicos.",
       detailHeading: "Apoyo técnico integral. Operaciones fiables de los buques.",
       detailParagraphs: ["Supervisión técnica, mantenimiento planificado, optimización del sistema PMS, gestión de motores y maquinaria, inspecciones, auditorías, reparaciones, varadas, cumplimiento normativo, compras técnicas, eficiencia energética y documentación."],
       features: ["Supervisión técnica", "Mantenimiento planificado", "Gestión de motores y maquinaria", "Inspecciones y auditorías", "Reparaciones y varadas", "Compras técnicas y control de costes"],
+      modalAreasTitle: "Nuestros servicios",
       detailSections: technicalDetailSections.es,
       detailClosing: technicalDetailClosing.es,
     },
     en: {
       title: "Technical Management & Maintenance",
       modalHeading: "TECHNICAL MANAGEMENT & MAINTENANCE",
-      modalSubtitle: "Technical Expertise. Maintenance Optimisation. Vessel Performance.",
+      modalSubtitle: "Technical Expertise | Maintenance Optimisation | Vessel Performance",
       modalLead: "WE COMBINE ENGINEERING KNOWLEDGE AND OPERATIONAL EXPERIENCE TO MAXIMISE VESSEL AVAILABILITY, RELIABILITY AND PERFORMANCE.",
       modalDescription: "BMare provides proactive technical management, vessel monitoring and maintenance coordination to protect your assets, improve operational efficiency and control technical expenditure.",
       detailHeading: "Comprehensive Technical Support. Reliable Vessel Operations.",
       detailParagraphs: ["BMare supports vessel owners and operators with professional technical management, engineering assistance and maintenance optimisation. Combining practical maritime experience with technical expertise, we focus on maintaining vessel condition, improving reliability and protecting long-term asset value."],
       features: ["Technical supervision & vessel monitoring", "Planned maintenance & PMS optimisation", "Engine & machinery management", "Technical inspections & audits", "Repairs & breakdown management", "Technical procurement & cost control"],
+      modalAreasTitle: "Our services",
       detailSections: [
         {
           title: "Our Technical Management Services",
@@ -580,23 +590,25 @@ const reviewCopyByService: Record<string, ReturnType<typeof reviewedServiceText>
   sustainability: reviewedServiceText({
     es: {
       title: "Sostenibilidad",
-      modalHeading: "Sostenibilidad",
-      modalSubtitle: "Supervisión ambiental, informes, cumplimiento normativo y reducción de emisiones.",
-      modalLead: "AYUDAMOS A LOS ARMADORES A SUPERVISAR, GESTIONAR Y MEJORAR SU RENDIMIENTO MEDIOAMBIENTAL.",
-      modalDescription: "BMARE proporciona servicios integrales de supervisión ambiental, elaboración de informes y coordinación, ayudando a los armadores a gestionar las emisiones, el consumo de combustible, el cumplimiento normativo y los costes asociados al CO₂ en toda su flota.",
+      modalHeading: "Gestión ambiental",
+      modalSubtitle: "Supervisión ambiental | Cumplimiento normativo | Gestión de emisiones",
+      modalLead: "COMBINAMOS EXPERIENCIA MARÍTIMA Y CONOCIMIENTOS AMBIENTALES PARA CONVERTIR LOS REQUISITOS NORMATIVOS EN UN RENDIMIENTO OPERATIVO Y AMBIENTAL MEDIBLE.",
+      modalDescription: "BMARE proporciona supervisión ambiental integrada, elaboración de informes y coordinación del cumplimiento, ayudando a armadores, gestores y operadores a obtener visibilidad y control sobre las emisiones y el consumo de combustible, cumplir los requisitos en evolución, gestionar los costes relacionados con el CO₂ y construir un camino práctico hacia operaciones con menos emisiones.",
       detailHeading: "Supervisión ambiental, informes, cumplimiento normativo y reducción de emisiones.",
       detailParagraphs: ["Informes ambientales, EU MRV, EU ETS, FuelEU Maritime, IMO DCS, CII, EEXI, SEEMP, gestión de derechos de emisión, eficiencia energética, residuos y prevención de la contaminación."],
       features: ["Supervisión ambiental", "Informes y cumplimiento", "Emisiones y eficiencia", "Gestión de residuos", "Prevención de la contaminación"],
+      modalAreasTitle: "Nuestros servicios",
     },
     en: {
       title: "Sustainability",
-      modalHeading: "SUSTAINABILITY",
-      modalSubtitle: "Environmental monitoring, reporting, compliance and emission reduction.",
-      modalLead: "WE HELP VESSEL OWNERS MONITOR, MANAGE AND IMPROVE THEIR ENVIRONMENTAL PERFORMANCE.",
-      modalDescription: "BMare provides comprehensive environmental monitoring, reporting and coordination support, helping vessel owners manage emissions, fuel consumption, regulatory compliance and CO₂-related costs throughout their fleet.",
+      modalHeading: "ENVIRONMENTAL MANAGEMENT",
+      modalSubtitle: "Environmental Monitoring | Regulatory Compliance | Emissions Management",
+      modalLead: "WE COMBINE MARITIME EXPERIENCE AND ENVIRONMENTAL EXPERTISE TO TURN REGULATORY REQUIREMENTS INTO MEASURABLE OPERATIONAL AND ENVIRONMENTAL PERFORMANCE.",
+      modalDescription: "BMare provides integrated environmental monitoring, reporting and compliance coordination, helping shipowners, managers and operators gain visibility and control over emissions and fuel consumption, meet evolving requirements, manage CO₂-related costs and build a practical pathway towards lower-emission operations.",
       detailHeading: "Environmental management, compliance, emissions reporting and cost management.",
       detailParagraphs: ["BMare supports vessel owners with environmental management, regulatory compliance, emissions reporting and cost management, providing a structured approach to sustainability across their fleet."],
       features: ["Environmental monitoring & reporting", "EU MRV, EU ETS & FuelEU Maritime", "IMO DCS, CII, EEXI & SEEMP", "Emissions & fuel efficiency", "Waste & pollution prevention"],
+      modalAreasTitle: "Our services",
       detailSections: [
         { title: "Our Sustainability Services", items: ["Environmental Monitoring & Reporting - Environmental data collection, monitoring, documentation and periodic fleet reporting.", "EU MRV, EU ETS & FuelEU Maritime - Monitoring, reporting and compliance coordination under applicable European maritime regulations.", "IMO DCS, CII, EEXI & SEEMP - Supporting fuel consumption reporting, carbon intensity monitoring and energy efficiency requirements.", "CO₂ Emissions Cost Management & Allowance Procurement - Coordinating EU Allowance (EUA) sourcing and purchases through relevant market participants, monitoring exposure and managing emissions-related costs.", "Emissions & Fuel Efficiency - Monitoring fuel consumption, CO₂ emissions and identifying opportunities to improve operational efficiency.", "Environmental Compliance & Documentation - Maintaining environmental records, regulatory follow-up and audit preparation.", "Environmental Performance & Sustainability Planning - Reviewing environmental performance, setting improvement objectives and identifying energy-saving opportunities.", "Waste & Pollution Prevention - Supporting waste management, discharge monitoring and pollution prevention procedures.", "SMS & ISM Environmental Integration - Integrating environmental requirements, monitoring and reporting procedures into the vessel's Safety Management System, both onboard and ashore."] },
       ],
