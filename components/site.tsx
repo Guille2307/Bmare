@@ -138,6 +138,8 @@ function ServicePanel({ locale, service, onClose }: { locale: Locale; service: S
   const showModalHeading = modalHeading.trim().toLocaleLowerCase() !== text.title.trim().toLocaleLowerCase();
   const modalKicker = service.key === "technical"
     ? (locale === "es" ? <>Gestión técnica &<br />mantenimiento</> : <>Technical management &<br />maintenance</>)
+    : service.key === "marineInsurance" && locale === "es"
+      ? <>Seguros marítimos y gestión<br />de riesgos</>
     : text.title;
   return <aside className="service-panel" aria-live="polite">
     <button className="panel-close" type="button" onClick={onClose} aria-label={copy[locale].close}>×</button>
