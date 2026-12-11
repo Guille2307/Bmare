@@ -143,7 +143,7 @@ function ServicePanel({ locale, service, onClose }: { locale: Locale; service: S
     <button className="panel-close" type="button" onClick={onClose} aria-label={copy[locale].close}>×</button>
     <div className="panel-heading"><span className="panel-kicker">{modalKicker}</span></div>
     {showModalHeading && <h2><BrandText>{modalHeading}</BrandText></h2>}
-    <p className={`panel-service-intro${modalSubtitle.includes("|") ? " panel-service-intro-highlight" : ""}`}><BrandText>{modalSubtitle}</BrandText></p>
+    <p className={`panel-service-intro${service.key === "sustainability" ? " panel-service-intro-highlight" : ""}`}><BrandText>{modalSubtitle}</BrandText></p>
     <p className="panel-lead"><BrandText>{modalLead}</BrandText></p>
     <p><BrandText>{modalDescription}</BrandText></p>
     {modalFeatures && <><h3 className="panel-section-title"><BrandText>{service.modalAreasTitle?.[locale] ?? (locale === "es" ? "Áreas de especialización" : "Areas of expertise")}</BrandText></h3><ul className="panel-feature-list">{modalFeatures.map((feature) => <li key={feature}><BrandText>{feature}</BrandText></li>)}</ul></>}
