@@ -104,7 +104,7 @@ export function Header({ locale, currentHref, alternateHref, autoHide = false }:
   return (
     <header className={`site-header${autoHidden ? " is-auto-hidden" : ""}`}>
       <Link className="brand" href={locale === "es" ? "/" : "/en"} aria-label={locale === "es" ? "Inicio de BMARE" : "BMARE home"}>
-        <img src="/assets/bmare-logo-official.png" alt={locale === "es" ? "BMARE Gestión naval" : "BMARE Ship Management"} />
+        <img src="/assets/bmare-logo-official.png" alt={locale === "es" ? "BMARE Gestión marítima" : "BMARE Ship Management"} />
       </Link>
       <button className="menu-toggle" type="button" aria-expanded={open} aria-controls="site-navigation" onClick={() => setOpen((value) => !value)}>
         {open ? (locale === "es" ? "Cerrar" : "Close") : (locale === "es" ? "Menú" : "Menu")}
@@ -121,7 +121,7 @@ export function Header({ locale, currentHref, alternateHref, autoHide = false }:
 }
 
 export function Footer({ locale }: { locale: Locale }) {
-  return <footer className="footer"><div className="footer-inner"><span><BrandText>{locale === "es" ? "BMARE · GESTIÓN NAVAL © 2026" : "BMARE · SHIP MANAGEMENT © 2026"}</BrandText></span><span><Link href={locale === "es" ? "/localizaciones" : "/en/locations"}>{locale === "es" ? "Contacto" : "Locations"}</Link> · <Link href={locale === "es" ? "/politica-de-privacidad" : "/en/privacy-policy"}>{locale === "es" ? "Privacidad" : "Privacy"}</Link> · <Link href={locale === "es" ? "/aviso-legal" : "/en/legal-advice"}>{locale === "es" ? "Aviso legal" : "Legal notice"}</Link></span></div></footer>;
+  return <footer className="footer"><div className="footer-inner"><span><BrandText>{locale === "es" ? "BMARE · GESTIÓN MARÍTIMA © 2026" : "BMARE · SHIP MANAGEMENT © 2026"}</BrandText></span><span><Link href={locale === "es" ? "/localizaciones" : "/en/locations"}>{locale === "es" ? "Contacto" : "Locations"}</Link> · <Link href={locale === "es" ? "/politica-de-privacidad" : "/en/privacy-policy"}>{locale === "es" ? "Privacidad" : "Privacy"}</Link> · <Link href={locale === "es" ? "/aviso-legal" : "/en/legal-advice"}>{locale === "es" ? "Aviso legal" : "Legal notice"}</Link></span></div></footer>;
 }
 
 function PageShell({ locale, currentHref, alternateHref, autoHideHeader = false, children }: { locale: Locale; currentHref?: string; alternateHref: string; autoHideHeader?: boolean; children: React.ReactNode }) {
@@ -231,7 +231,7 @@ export function HomePage({ locale }: { locale: Locale }) {
 }
 
 function PageHero({ locale, title, intro }: { locale: Locale; title: string; intro: string }) {
-  return <section className="page-hero"><span className="eyebrow"><BrandText>{locale === "es" ? "BMARE · GESTIÓN NAVAL" : "BMARE · SHIP MANAGEMENT"}</BrandText></span><h1><BrandText>{title}</BrandText></h1><p><BrandText>{intro}</BrandText></p></section>;
+  return <section className="page-hero"><span className="eyebrow"><BrandText>{locale === "es" ? "BMARE · GESTIÓN MARÍTIMA" : "BMARE · SHIP MANAGEMENT"}</BrandText></span><h1><BrandText>{title}</BrandText></h1><p><BrandText>{intro}</BrandText></p></section>;
 }
 
 export function ServicesPage({ locale }: { locale: Locale }) {
@@ -241,7 +241,7 @@ export function ServicesPage({ locale }: { locale: Locale }) {
 
 export function ServiceDetailPage({ locale, service }: { locale: Locale; service: Service }) {
   const text = service[locale];
-  const sectionTitle = text.sectionTitle ?? (locale === "es" ? "Ámbitos de trabajo" : "Areas of work");
+  const sectionTitle = text.sectionTitle ?? (locale === "es" ? "Servicios" : "Services");
   const detailHeading = text.detailHeading ?? (locale === "es" ? "Criterio técnico para avanzar" : "Technical judgement to move forward");
   const detailParagraphs = text.detailParagraphs ?? [locale === "es" ? "Integramos información técnica y operativa para facilitar decisiones oportunas, proteger tus activos y acompañar cada etapa de la travesía." : "We connect technical and operational information to support timely decisions, protect your assets and guide every stage of the voyage."];
   const detailSections = service.detailSections?.[locale];
